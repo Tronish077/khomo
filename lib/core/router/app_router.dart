@@ -9,7 +9,7 @@ import 'package:khomo/features/auth/presentations/register.dart';
 import 'package:khomo/features/auth/presentations/verify_mail.dart';
 import 'package:khomo/features/properties/presentation/post_details.dart';
 import 'package:khomo/features/properties/presentation/post_screen.dart';
-import 'package:khomo/shared/widgets/appnav.dart';
+import 'package:khomo/shared/widgets/app_nav.dart';
 
 final goRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(

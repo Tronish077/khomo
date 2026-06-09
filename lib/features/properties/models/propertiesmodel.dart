@@ -4,7 +4,19 @@ part 'propertiesmodel.freezed.dart';
 part 'propertiesmodel.g.dart';
 
 enum PropertyType{
-  House,Land,Hostel,Quarters,Apartment
+  House,Land,Hostel,Quarters
+}
+
+enum LandType {
+  residential,
+  commercial,
+  agricultural,
+  industrial,
+}
+
+enum ListingType{
+  sale,
+  rent
 }
 
 enum LandSizeUnit {
@@ -17,27 +29,27 @@ enum LandSizeUnit {
 @freezed
 abstract class Propertiesmodel with _$Propertiesmodel{
   const factory Propertiesmodel({
-    required List<String> imageUrls,
+    required List<String> image_urls,
     required String id,
-    required String providerId,
+    required ListingType listing_type,
+    required String provider_id,
     required String title,
     required String description,
     required PropertyType type,
-    required double price,
+    required int price,
     required String city,
     required String area,
-    required String address,
     int? bedrooms,
-    int? roomCapacity,
+    int? room_capacity,
     int? rooms,
-    bool? selfContained,
-    bool? meals,
-    bool? wifi, 
+    LandType? land_type,
     LandSizeUnit? unit,
     double? size,
     int? bathrooms,
-    required bool isAvailable,
-    required DateTime createdAt,
+    required List<String> amenities,
+    bool? is_available,
+    bool? featured,
+    DateTime? created_at,
   }) = _Propertiesmodel;
 
   factory Propertiesmodel.fromJson(Map<String,dynamic>json) => _$PropertiesmodelFromJson(json);

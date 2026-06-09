@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:khomo/core/Themes/appspacing.dart';
 import 'package:khomo/features/properties/presentation/post_screen.dart';
+import 'package:khomo/features/favorites/presentation/favorites.dart';
 import 'package:khomo/shared/presentations/home.dart';
 import 'package:khomo/shared/providers/tabNotifier.dart';
 
@@ -30,7 +31,7 @@ class _ProducerNavState extends ConsumerState<AppNav> {
     final appPages = [
       Homescreen(),
       Postscreen(),
-      Homescreen(),
+      Favorites(),
       Homescreen()
     ];
 

@@ -70,7 +70,7 @@ class ErrorHandler {
     // Dart / IO errors
     if (error is SocketException) {
       return const AppException(
-        message: 'No internet connection. Please check your network.',
+        message: 'No internet connection',
         code: 'network_error',
       );
     }

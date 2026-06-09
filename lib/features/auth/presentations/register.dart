@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:khomo/core/themes/appspacing.dart';
 import 'package:khomo/core/utils/snackbarService.dart';
 import 'package:khomo/features/auth/services/auth_service.dart';
-import 'package:khomo/shared/widgets/Appfield.dart';
+import 'package:khomo/shared/widgets/text_fields.dart';
 import 'package:xtools/xtools.dart';
 
 class RegisterScreen extends StatefulWidget {

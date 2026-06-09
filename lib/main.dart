@@ -6,7 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:khomo/core/utils/snackbarService.dart';
 import 'package:khomo/core/router/app_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
+import 'package:khomo/shared/widgets/custom_connectivity_banner.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   Supabase.initialize(
@@ -31,6 +31,14 @@ class MyApp extends ConsumerWidget {
       scaffoldMessengerKey: SnackbarService.messengerKey,
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
+      builder: (context, child) {
+        return Column(
+          children: [
+            const CustomConnectivityBanner(),
+            if (child != null) Expanded(child: child),
+          ],
+        );
+      },
       theme: FlexThemeData.light(
         textTheme: GoogleFonts.interTextTheme(),
         scheme: FlexScheme.shadBlue,
@@ -41,7 +49,7 @@ class MyApp extends ConsumerWidget {
         scheme: FlexScheme.shadBlue,
         useMaterial3: true
       ),
-      themeMode: ThemeMode.light,
+      themeMode: ThemeMode.dark,
       routerConfig: router,
     );
   }
