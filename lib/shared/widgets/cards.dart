@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:khomo/core/Themes/appspacing.dart';
 import 'package:khomo/features/properties/models/propertiesmodel.dart';
+import 'package:khomo/features/favorites/providers/saves_provider.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 Widget recommendationCard(Propertiesmodel item,BuildContext context){
   final theme = Theme.of(context);
@@ -25,7 +28,7 @@ Widget recommendationCard(Propertiesmodel item,BuildContext context){
               child: Image.network(
                 errorBuilder: (context, error, stackTrace){
                   return SizedBox(
-                    height: 170.h,
+                    height: 175.h,
                     child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -45,8 +48,8 @@ Widget recommendationCard(Propertiesmodel item,BuildContext context){
                     )
                     );
                     },
-                item.imageUrls[0],
-                height: 180,
+                item.image_urls[0],
+                height: 175.h,
                 fit: BoxFit.cover,
                 width: double.infinity,)
               ),
@@ -92,10 +95,211 @@ Widget recommendationCard(Propertiesmodel item,BuildContext context){
   );
 }
 
-Widget normalCard(Propertiesmodel item, BuildContext context){
+Widget dummyRecommendationCard(BuildContext context) {
   final theme = Theme.of(context);
 
-  return Container(
+  return Skeletonizer(
+    enabled: true,
+    child: Container(
+      padding: EdgeInsets.all(8.w),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: theme.colorScheme.outlineVariant,
+        ),
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Image
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12.r),
+            child: Container(
+              height: 175.h,
+              width: double.infinity,
+              color: theme.colorScheme.surfaceContainer,
+            ),
+          ),
+
+          SizedBox(height: Appspacing.md),
+
+          // Tag
+          const Text("Apartment"),
+
+          SizedBox(height: Appspacing.md),
+
+          // Title
+          Text(
+            "Modern Family House in Area 49",
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+
+          SizedBox(height: Appspacing.xs),
+
+          // Location
+          Row(
+            children: [
+              Icon(
+                Icons.location_on_rounded,
+                size: 14.sp,
+              ),
+              SizedBox(width: Appspacing.xs),
+              Expanded(
+                child: Text(
+                  "Area 49, Lilongwe",
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+
+          SizedBox(height: Appspacing.md),
+
+          // Stats
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  height: 18.h,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surfaceContainer,
+                    borderRadius: BorderRadius.circular(6.r),
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          SizedBox(height: Appspacing.lg),
+
+          // Price
+          Text(
+            "MWK 450,000",
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget dummyNormalCard(BuildContext context){
+  final theme = Theme.of(context);
+
+  return Skeletonizer(
+    child: Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(8.0),
+      decoration: BoxDecoration(
+        color: theme.cardColor,
+        border: Border.all(color: theme.colorScheme.surfaceContainer,width: 1.5),
+        borderRadius: BorderRadius.circular(8.r)
+      ),
+      child: Row(
+        spacing: Appspacing.lg,
+        children: [
+          SizedBox(
+            width: 120.w,
+            height: 120.h,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8.r),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surfaceContainer
+                ),
+              ),
+            )
+            ),
+          Expanded(
+            child: Column(
+              spacing: Appspacing.sm,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                //header
+                const Text("Header"),
+                //title
+                Text(
+                  "Modern Family House in Area 49",
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                //location
+                Row(
+                  children: [
+                    Icon(
+                      Icons.location_on_rounded,
+                      size: 14.sp,
+                    ),
+                    SizedBox(width: Appspacing.xs),
+                    Expanded(
+                      child: Text(
+                        "Area 49, Lilongwe",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+                //stats
+                Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        height: 18.h,
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surfaceContainer,
+                          borderRadius: BorderRadius.circular(6.r),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: Appspacing.xs),
+                //price
+                Text(
+                  "MWK 450,000",
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    ),
+  );
+
+}
+
+class NormalFeedCard extends ConsumerWidget{
+  final Propertiesmodel item;
+  final BuildContext context;
+
+  const NormalFeedCard({
+    super.key,
+    required this.context,
+    required this.item
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final isSaved = ref.watch(savesProvider).value?.any((p) => p.id == item.id);
+    
+    return Container(
     width: double.infinity,
     padding: EdgeInsets.all(8.0),
     decoration: BoxDecoration(
@@ -104,21 +308,23 @@ Widget normalCard(Propertiesmodel item, BuildContext context){
       borderRadius: BorderRadius.circular(8.r)
     ),
     child: Row(
-      spacing: Appspacing.md,
+      spacing: Appspacing.lg,
       children: [
+        //IMAGE
         Stack(
           children: [
             SizedBox(
-              width: 100.w,
-              height: 100.h,
+              width: 120.w,
+              height: 120.h,
               child: ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(8.0),
                 child: Image.network(
-                  errorBuilder: (context, error, stackTrace) => Expanded(
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    color: theme.colorScheme.surfaceContainerHigh,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Symbols.broken_image_rounded),
+                        Icon(Symbols.broken_image_rounded, size: 24),
                         Text("Loading error",style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),)
                       ],
                     ),
@@ -129,7 +335,7 @@ Widget normalCard(Propertiesmodel item, BuildContext context){
                       child: Center(child: CircularProgressIndicator(strokeWidth: 2))
                     );
                   },
-                  item.imageUrls[0],
+                  item.image_urls[0],
                   fit: BoxFit.cover,),
               )
               ),
@@ -145,7 +351,7 @@ Widget normalCard(Propertiesmodel item, BuildContext context){
                   ),
                   child: GestureDetector(
                     child: Icon( 
-                    Symbols.favorite_border_rounded,
+                    isSaved == true ? Icons.favorite_rounded : Symbols.favorite_border_rounded,
                     size: 18,
                     color: theme.colorScheme.primary,),
                   )
@@ -153,6 +359,7 @@ Widget normalCard(Propertiesmodel item, BuildContext context){
               )
           ],
         ),
+        //DETAILS
         Expanded(
           child: Column(
             spacing: Appspacing.sm,
@@ -170,8 +377,8 @@ Widget normalCard(Propertiesmodel item, BuildContext context){
       ],
     ),
   );
+  }
 }
-
 //HELPERS 
 Widget chooseStats(Propertiesmodel item,BuildContext context){
   switch (item.type.name){
@@ -180,6 +387,9 @@ Widget chooseStats(Propertiesmodel item,BuildContext context){
 
     case "House":
       return _buildHouseStats(item, context);
+
+    case "Land":
+      return _buildLandStats(item, context);
 
     case "Quarters":
       return _buildQuarterStats(item, context);
@@ -195,25 +405,31 @@ Widget _buildLocation(Propertiesmodel item, BuildContext context){
     return Row(
       spacing: Appspacing.sm,
       children: [
-        Icon(Icons.location_pin,size: 16,color: theme.hintColor),
-        Text("${item.city}, ${item.area}",style: theme.textTheme.bodyMedium?.copyWith(
-          overflow: TextOverflow.ellipsis,
-          color: theme.hintColor
-        ),)
+        Icon(Icons.location_pin,size: 14,color: theme.hintColor),
+        Expanded(
+          child: Text(
+            maxLines: 1,
+            " ${item.city}, ${item.area}",style: theme.textTheme.bodySmall?.copyWith(
+            overflow: TextOverflow.ellipsis,
+            color: theme.hintColor
+          ),),
+        )
       ],
     );
 }
 
 Widget _buildPrice(Propertiesmodel item, BuildContext context){
   final theme = Theme.of(context);
-    return RichText(
+    return 
+    item.listing_type == ListingType.rent ?
+    RichText(
       text: TextSpan(
         children: [
           TextSpan(
             text: "MWK ${NumberFormat("#,###").format(item.price)}",
-              style: theme.textTheme.bodyLarge?.copyWith(
+              style: theme.textTheme.titleMedium?.copyWith(
                 color: theme.colorScheme.primary,
-                fontWeight: FontWeight.bold
+                fontWeight: FontWeight.w700
             ),
           ),
           TextSpan(
@@ -225,15 +441,23 @@ Widget _buildPrice(Propertiesmodel item, BuildContext context){
           )
         ]
       ),
-      );
+      ): 
+      Text(
+        "MWK ${NumberFormat("#,###").format(item.price)}",
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: theme.colorScheme.primary,
+            fontWeight: FontWeight.w700
+        ),
+      )
+      ;
 }
 
 Widget _buildTitle(Propertiesmodel item,BuildContext context){
   final theme = Theme.of(context);
   return Text(
       maxLines: 1,
-      item.title,style: theme.textTheme.bodyLarge?.copyWith(
-      fontWeight: FontWeight.w700,
+      item.title,style: theme.textTheme.titleSmall?.copyWith(
+      fontWeight: FontWeight.w600,
       overflow: TextOverflow.ellipsis
     ),);
 }
@@ -254,24 +478,12 @@ Widget _buildHeaderTags(BuildContext context,Propertiesmodel item){
                 fontWeight: FontWeight.w500
               ),),
             ),
-            //availability
-            Text(item.isAvailable? "Available" : "Occupied",
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.hintColor,
-                fontWeight: FontWeight.w500
-              ),)
           ],
         );
 }
 
- Widget _buildQuarterStats(Propertiesmodel item,BuildContext context){
+Widget _statCard(List<Map<String,dynamic>> stats,BuildContext context){
   final theme = Theme.of(context);
-  
-  final List<Map<String,dynamic>> stats = [
-    if(item.rooms!=null){"label":item.rooms == 1 ?"Single room":"${item.rooms} room(s)","icon":Symbols.door_front_rounded},
-    {"label":item.selfContained == true ?"Self-Contained":"Outside Bath","icon":Symbols.shower_rounded}
-  ];
-
   return Wrap(
     runSpacing: 8.0,
       children: 
@@ -305,92 +517,48 @@ Widget _buildHeaderTags(BuildContext context,Propertiesmodel item){
         )).toList()
       ,
   );
+}
+
+//stats section
+Widget _buildLandStats(Propertiesmodel item,BuildContext context){
+  
+  final List<Map<String,dynamic>> stats = [
+    if(item.size!=null){"label": "${NumberFormat("#,###").format(item.size)} ${item.unit?.name}","icon":Symbols.measuring_tape_rounded},
+    if(item.land_type!=null){"label":"${item.land_type?.name}","icon":Symbols.landscape_rounded},
+  ];
+
+  return _statCard(stats, context);
+}
+
+ Widget _buildQuarterStats(Propertiesmodel item,BuildContext context){  
+  final List<Map<String,dynamic>> stats = [
+    if(item.bedrooms!=null){"label":"${item.bedrooms} Bed","icon":Symbols.bed_rounded},
+    if(item.bathrooms!=null){"label":"${item.bathrooms} Bath","icon":Symbols.shower_rounded},
+    if(item.amenities.contains("Self Contained") == true){"label":"Self-Contained","icon":Symbols.cottage_rounded}
+  ];
+
+  return _statCard(stats, context);
 }
 
  Widget _buildHouseStats(Propertiesmodel item,BuildContext context){
-  final theme = Theme.of(context);
   
   final List<Map<String,dynamic>> stats = [
     {"label":item.bedrooms == 1 ? "Single" : "${item.bedrooms} Bed","icon":Symbols.bed_rounded},
-    {"label":item.selfContained == true ? "Self-contained" : "Outside Bath","icon":Symbols.shower_rounded},
+    {"label":"${item.bathrooms} Bath","icon":Symbols.shower_rounded},
+    if(item.amenities.contains("Self Contained") == true){"label":"Self-contained","icon":Symbols.cottage_rounded},
   ];
 
-  return Wrap(
-    runSpacing: 8.0,
-      children: 
-          stats.map((stat)=>Container(
-          padding: EdgeInsets.symmetric(horizontal: 4),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4.r),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: Appspacing.sm,
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8,vertical: 2),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4.r),
-                  color: theme.colorScheme.surfaceContainerHigh
-                ),
-                child: Row(
-                  spacing: Appspacing.sm,
-                  children: [
-                    Icon(stat['icon'],size: 18,color: theme.colorScheme.primary,),
-                    Text("${stat['label']}",style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.hintColor
-                    ),),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        )).toList()
-      ,
-  );
+  return _statCard(stats, context);
 }
 
  Widget _buildHostelStats(Propertiesmodel item,BuildContext context){
-  final theme = Theme.of(context);
   
   final List<Map<String,dynamic>> stats = [
-    {"label":item.bedrooms == 1 ? "Single" : "${item.bedrooms} Sharing","icon":Symbols.bed_rounded},
+    if(item.room_capacity != null){"label":item.room_capacity == 1 ? "Single" : "${item.room_capacity} Sharing","icon":Symbols.bed_rounded},
     // if(item.selfContained == true){"label":"Contained","icon":Symbols.shower_rounded},
-    if(item.wifi== true){"icon":Symbols.wifi_rounded , "label":"Wi-fi"},
-    if(item.meals == true){"label":item.meals == true ? "Meals" : null  ,"icon":Symbols.fork_spoon_rounded}
+    if(item.amenities.contains("Wi-Fi")== true){"icon":Symbols.wifi_rounded , "label":"Wi-fi"},
+    if(item.bathrooms != null){"label":item.bathrooms! == 1 ? "Shared Bath" : "${item.bathrooms} Bath","icon":Symbols.shower_rounded}
   ];
 
-  return Wrap(
-    runSpacing: 8.0,
-      children: 
-          stats.map((stat)=>Container(
-          padding: EdgeInsets.symmetric(horizontal: 4),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4.r),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: Appspacing.sm,
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8,vertical: 2),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4.r),
-                  color: theme.colorScheme.surfaceContainerHigh
-                ),
-                child: Row(
-                  spacing: Appspacing.sm,
-                  children: [
-                    Icon(stat['icon'],size: 18,color: theme.colorScheme.primary,),
-                    Text("${stat['label']}",style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.hintColor
-                    ),),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        )).toList()
-      ,
-  );
+  return _statCard(stats, context);
 }

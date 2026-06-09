@@ -6,7 +6,7 @@ import 'package:khomo/core/themes/appspacing.dart';
 import 'package:khomo/core/utils/snackbarService.dart';
 import 'package:khomo/features/auth/repositories/userdatarepo.dart';
 import 'package:khomo/features/auth/providers/user_provider.dart';
-import 'package:khomo/shared/widgets/Appfield.dart';
+import 'package:khomo/shared/widgets/text_fields.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:xtools/xtools.dart';
 

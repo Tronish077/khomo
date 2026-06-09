@@ -7,7 +7,7 @@ import 'package:khomo/features/auth/providers/authstate_provider.dart';
 import 'package:khomo/features/auth/providers/user_provider.dart';
 import 'package:khomo/shared/presentations/error_screen.dart';
 import 'package:khomo/shared/presentations/loading_screen.dart';
-import 'package:khomo/shared/widgets/appnav.dart';
+import 'package:khomo/shared/widgets/app_nav.dart';
 
 class AuthGate extends ConsumerWidget {
   const AuthGate({super.key});
@@ -19,7 +19,9 @@ class AuthGate extends ConsumerWidget {
     return authState.when(
       loading: () => const Splashscreen(),
 
-      error: (_, __) => const Errorscreen(),
+      error: (_, __) => Errorscreen(
+        onRetry: () => ref.invalidate(authStateprovider),
+      ),
 
       data: (state) {
         final user = state.session?.user;
@@ -43,7 +45,9 @@ class AuthGate extends ConsumerWidget {
             //   await Supabase.instance.client.auth.signOut();
             // });
 
-            return const Errorscreen();
+            return Errorscreen(
+              onRetry: () => ref.invalidate(userProvider),
+            );
           },
 
           data: (profile) {

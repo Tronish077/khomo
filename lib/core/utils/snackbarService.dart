@@ -103,6 +103,7 @@ class SnackbarService {
             ],
           ),
           backgroundColor: backgroundColor,
+          showCloseIcon: true,
           behavior: SnackBarBehavior.floating,
           margin: EdgeInsetsGeometry.all(12),
           duration: duration,

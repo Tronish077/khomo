@@ -5,13 +5,16 @@ import 'package:khomo/core/themes/appspacing.dart';
 import 'package:xtools/xtools.dart';
 
 class Errorscreen extends StatelessWidget {
-  const Errorscreen({super.key});
+  final VoidCallback? onRetry;
+
+  const Errorscreen({super.key, this.onRetry});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Scaffold(
+      backgroundColor: theme.colorScheme.surface,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -24,7 +27,17 @@ class Errorscreen extends StatelessWidget {
                 ),),
                 Text("No worries, tap button below to retry"),
                 SizedBox(height: Appspacing.xl,),
-                XButton(label: "Retry",variant: XButtonVariant.outlined,onPressed: ()=> context.go("/"))
+                XButton(
+                  label: "Retry",
+                  variant: XButtonVariant.outlined,
+                  onPressed: () {
+                    if (onRetry != null) {
+                      onRetry!();
+                    } else {
+                      context.go("/");
+                    }
+                  },
+                )
               ],
             ),
           ),
