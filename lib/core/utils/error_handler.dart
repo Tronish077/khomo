@@ -80,6 +80,18 @@ class ErrorHandler {
         code: 'timeout',
       );
     }
+    if(error is PathNotFoundException){
+      return const AppException(
+        message: "Couldn't upload images. Please re-select them and try again.",
+        code:'image_path'
+      );
+    }
+    if (error is FileSystemException) {
+      return const AppException(
+        message: "Couldn't access the selected image.",
+        code: 'file_system_error',
+      );
+    }
     if (error is FormatException) {
       return AppException(
         message: 'Unexpected data format received.',
@@ -97,6 +109,9 @@ class ErrorHandler {
   }
 
   // ── Private converters ────────────────────────────────────────────────────
+  static String messageOf(Object error) {
+    return handle(error).message;
+  }
 
   static AppException _fromAuth(AuthException e) {
     final raw = e.message.toLowerCase();
@@ -112,6 +127,8 @@ class ErrorHandler {
         'Password is too weak. Use at least 8 characters.',
       String s when s.contains('invalid') && s.contains('email') =>
         'Please enter a valid email address.',
+      String s when s.contains('clientexception with socketexception') || s.contains("socketexception") =>
+        'No internet connection',
       String s when s.contains('rate limit') =>
         'Too many attempts. Please wait a moment and try again.',
       String s when s.contains('token') || s.contains('session') =>

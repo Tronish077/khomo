@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:khomo/core/themes/appspacing.dart';
-import 'package:khomo/core/utils/snackbarService.dart';
+import 'package:khomo/core/utils/snackbar_service.dart';
 import 'package:khomo/features/auth/services/auth_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:khomo/shared/widgets/text_fields.dart';

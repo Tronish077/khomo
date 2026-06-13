@@ -8,12 +8,12 @@ part of 'propertiesmodel.dart';
 
 _Propertiesmodel _$PropertiesmodelFromJson(Map<String, dynamic> json) =>
     _Propertiesmodel(
-      image_urls: (json['image_urls'] as List<dynamic>)
+      imageUrls: (json['image_urls'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
       id: json['id'] as String,
-      listing_type: $enumDecode(_$ListingTypeEnumMap, json['listing_type']),
-      provider_id: json['provider_id'] as String,
+      listingType: $enumDecode(_$ListingTypeEnumMap, json['listing_type']),
+      providerId: json['provider_id'] as String,
       title: json['title'] as String,
       description: json['description'] as String,
       type: $enumDecode(_$PropertyTypeEnumMap, json['type']),
@@ -21,28 +21,30 @@ _Propertiesmodel _$PropertiesmodelFromJson(Map<String, dynamic> json) =>
       city: json['city'] as String,
       area: json['area'] as String,
       bedrooms: (json['bedrooms'] as num?)?.toInt(),
-      room_capacity: (json['room_capacity'] as num?)?.toInt(),
+      roomCapacity: (json['room_capacity'] as num?)?.toInt(),
       rooms: (json['rooms'] as num?)?.toInt(),
-      land_type: $enumDecodeNullable(_$LandTypeEnumMap, json['land_type']),
+      landType: $enumDecodeNullable(_$LandTypeEnumMap, json['land_type']),
       unit: $enumDecodeNullable(_$LandSizeUnitEnumMap, json['unit']),
       size: (json['size'] as num?)?.toDouble(),
       bathrooms: (json['bathrooms'] as num?)?.toInt(),
-      amenities: (json['amenities'] as List<dynamic>)
-          .map((e) => e as String)
-          .toList(),
-      is_available: json['is_available'] as bool?,
-      featured: json['featured'] as bool?,
-      created_at: json['created_at'] == null
+      amenities:
+          (json['amenities'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      isAvailable: json['is_available'] as bool? ?? true,
+      featured: json['featured'] as bool? ?? false,
+      createdAt: json['created_at'] == null
           ? null
           : DateTime.parse(json['created_at'] as String),
     );
 
 Map<String, dynamic> _$PropertiesmodelToJson(_Propertiesmodel instance) =>
     <String, dynamic>{
-      'image_urls': instance.image_urls,
+      'image_urls': instance.imageUrls,
       'id': instance.id,
-      'listing_type': _$ListingTypeEnumMap[instance.listing_type]!,
-      'provider_id': instance.provider_id,
+      'listing_type': _$ListingTypeEnumMap[instance.listingType]!,
+      'provider_id': instance.providerId,
       'title': instance.title,
       'description': instance.description,
       'type': _$PropertyTypeEnumMap[instance.type]!,
@@ -50,16 +52,16 @@ Map<String, dynamic> _$PropertiesmodelToJson(_Propertiesmodel instance) =>
       'city': instance.city,
       'area': instance.area,
       'bedrooms': instance.bedrooms,
-      'room_capacity': instance.room_capacity,
+      'room_capacity': instance.roomCapacity,
       'rooms': instance.rooms,
-      'land_type': _$LandTypeEnumMap[instance.land_type],
+      'land_type': _$LandTypeEnumMap[instance.landType],
       'unit': _$LandSizeUnitEnumMap[instance.unit],
       'size': instance.size,
       'bathrooms': instance.bathrooms,
       'amenities': instance.amenities,
-      'is_available': instance.is_available,
+      'is_available': instance.isAvailable,
       'featured': instance.featured,
-      'created_at': instance.created_at?.toIso8601String(),
+      'created_at': instance.createdAt?.toIso8601String(),
     };
 
 const _$ListingTypeEnumMap = {
@@ -68,10 +70,10 @@ const _$ListingTypeEnumMap = {
 };
 
 const _$PropertyTypeEnumMap = {
-  PropertyType.House: 'House',
-  PropertyType.Land: 'Land',
-  PropertyType.Hostel: 'Hostel',
-  PropertyType.Quarters: 'Quarters',
+  PropertyType.house: 'house',
+  PropertyType.land: 'land',
+  PropertyType.hostel: 'hostel',
+  PropertyType.quarters: 'quarters',
 };
 
 const _$LandTypeEnumMap = {

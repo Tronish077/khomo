@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:khomo/features/auth/presentations/completeProfile.dart';
+import 'package:khomo/features/auth/presentations/complete_profile.dart';
 import 'package:khomo/features/auth/presentations/onboarding.dart';
 import 'package:khomo/features/auth/presentations/splash_screen.dart';
 import 'package:khomo/features/auth/providers/authstate_provider.dart';

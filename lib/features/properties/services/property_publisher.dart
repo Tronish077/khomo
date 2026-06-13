@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:khomo/core/utils/snackbarService.dart';
+import 'package:khomo/core/utils/snackbar_service.dart';
 import 'package:khomo/features/properties/models/propertiesmodel.dart';
 import 'package:khomo/features/properties/repository/properties_repo.dart';
 import 'package:khomo/features/properties/shared/widgets/upload_overlay.dart';
@@ -22,7 +22,7 @@ class Publisher{
       final session = Supabase.instance.client.auth.currentSession;
       if(session == null) return;
 
-      if (compressedImages.length < 2) {
+      if (compressedImages.length < 2 || compressedImages.isEmpty) {
         SnackbarService.showError(
           "Add at least 2 images",
         );
@@ -50,37 +50,44 @@ class Publisher{
         //upload Photos
         final urls = await _propertyRepo.uploadPhotos(compressedImages, propertyId);
 
-        //Push to db
-        final house = Propertiesmodel(
-            image_urls: urls,
-            id: propertyId,
-            listing_type:property.listing_type,
-            provider_id: user.id,
-            title: property.title,
-            description: property.description,
-            type: property.type,
-            bedrooms: property.bedrooms,
-            bathrooms: property.bathrooms, 
-            price: property.price,
-            city: property.city, 
-            area: property.area,
-            amenities: property.amenities,
-          );
+        try {
+          // Push to db
+          final house = Propertiesmodel(
+              imageUrls: urls,
+              id: propertyId,
+              listingType: property.listingType,
+              providerId: user.id,
+              title: property.title,
+              description: property.description,
+              type: property.type,
+              bedrooms: property.bedrooms,
+              bathrooms: property.bathrooms, 
+              price: property.price,
+              city: property.city, 
+              area: property.area,
+              amenities: property.amenities,
+            );
 
-          statusNotifier.value = "Saving details...";
-          //upload House
-          await _propertyRepo.uploadHouseDetails(house);
-          statusNotifier.value = "Success";
-          await Future.delayed(const Duration(seconds: 1));        
+            statusNotifier.value = "Saving details...";
+            // upload House
+            await _propertyRepo.uploadPropertyDetails(house);
+            statusNotifier.value = "Success";
+            await Future.delayed(const Duration(seconds: 1));        
 
-        if (!context.mounted) return;
-        Navigator.of(context).pop();
-        context.go('/');
-        
+          if (!context.mounted) return;
+          Navigator.of(context).pop(); // pop dialog
+          context.go('/');
+        } catch (e) {
+          await _propertyRepo.deletePropertyPhotos(propertyId);
+          rethrow;
+        }
 
         return;
 
       }catch(e){
+        if (context.mounted) {
+           Navigator.of(context).pop(); // ensure dialog pops on error
+        }
         rethrow;
       }
   }
@@ -89,7 +96,6 @@ class Publisher{
       required BuildContext context,
       required Propertiesmodel property,
       required List<File> compressedImages,
-      required GlobalKey<FormState> formkey,
       required ValueNotifier<String> statusNotifier
     }) async {
       final session = Supabase.instance.client.auth.currentSession;
@@ -99,10 +105,6 @@ class Publisher{
         SnackbarService.showError(
           "Add at least 2 images",
         );
-        return;
-      }
-
-      if (!formkey.currentState!.validate()) {
         return;
       }
 
@@ -123,38 +125,45 @@ class Publisher{
         //upload Photos
         final urls = await _propertyRepo.uploadPhotos(compressedImages, propertyId);
 
-        //Push to db
-        final quarters = Propertiesmodel(
-            image_urls: urls,
-            id: propertyId,
-            listing_type:property.listing_type,
-            provider_id: user.id,
-            title: property.title,
-            description: property.description,
-            type: property.type,
-            bedrooms: property.bedrooms,
-            bathrooms: property.bathrooms, 
-            rooms: property.room_capacity,
-            price: property.price,
-            city: property.city, 
-            area: property.area,
-            amenities: property.amenities,
-          );
+        try {
+          //Push to db
+          final quarters = Propertiesmodel(
+              imageUrls: urls,
+              id: propertyId,
+              listingType: property.listingType,
+              providerId: user.id,
+              title: property.title,
+              description: property.description,
+              type: property.type,
+              bedrooms: property.bedrooms,
+              bathrooms: property.bathrooms, 
+              rooms: property.roomCapacity,
+              price: property.price,
+              city: property.city, 
+              area: property.area,
+              amenities: property.amenities,
+            );
 
-          statusNotifier.value = "Saving details...";
-          //upload Quarters
-          await _propertyRepo.uploadQuarterDetails(quarters);
-          statusNotifier.value = "Success";
-          await Future.delayed(const Duration(seconds: 1));        
+            statusNotifier.value = "Saving details...";
+            //upload Quarters
+            await _propertyRepo.uploadPropertyDetails(quarters);
+            statusNotifier.value = "Success";
+            await Future.delayed(const Duration(seconds: 1));        
 
-        if (!context.mounted) return;
-        Navigator.of(context).pop();
-        context.go('/');
-        
+          if (!context.mounted) return;
+          Navigator.of(context).pop();
+          context.go('/');
+        } catch (e) {
+          await _propertyRepo.deletePropertyPhotos(propertyId);
+          rethrow;
+        }
 
         return;
 
       }catch(e){
+        if (context.mounted) {
+           Navigator.of(context).pop(); // ensure dialog pops on error
+        }
         rethrow;
       }
   }
@@ -163,7 +172,6 @@ class Publisher{
       required BuildContext context,
       required Propertiesmodel property,
       required List<File> compressedImages,
-      required GlobalKey<FormState> formkey,
       required ValueNotifier<String> statusNotifier
     }) async {
       final session = Supabase.instance.client.auth.currentSession;
@@ -176,9 +184,6 @@ class Publisher{
         return;
       }
 
-      if (!formkey.currentState!.validate()) {
-        return;
-      }
 
       final propertyId = const Uuid().v4();
       final user = session.user;
@@ -197,38 +202,45 @@ class Publisher{
         //upload Photos
         final urls = await _propertyRepo.uploadPhotos(compressedImages, propertyId);
 
-        //Push to db
-        final house = Propertiesmodel(
-            image_urls: urls,
-            id: propertyId,
-            listing_type:property.listing_type,
-            provider_id: user.id,
-            title: property.title,
-            description: property.description,
-            type: property.type,
-            bathrooms: property.bathrooms, 
-            price: property.price,
-            city: property.city, 
-            area: property.area,
-            rooms: property.rooms,
-            room_capacity: property.room_capacity,
-            amenities: property.amenities,
-          );
+        try {
+          //Push to db
+          final house = Propertiesmodel(
+              imageUrls: urls,
+              id: propertyId,
+              listingType: property.listingType,
+              providerId: user.id,
+              title: property.title,
+              description: property.description,
+              type: property.type,
+              bathrooms: property.bathrooms, 
+              price: property.price,
+              city: property.city, 
+              area: property.area,
+              rooms: property.rooms,
+              roomCapacity: property.roomCapacity,
+              amenities: property.amenities,
+            );
 
-          statusNotifier.value = "Saving details...";
-          //upload Hostel
-          await _propertyRepo.uploadHostelDetails(house);
-          statusNotifier.value = "Success";
-          await Future.delayed(const Duration(seconds: 1));        
+            statusNotifier.value = "Saving details...";
+            //upload Hostel
+            await _propertyRepo.uploadPropertyDetails(house);
+            statusNotifier.value = "Success";
+            await Future.delayed(const Duration(seconds: 1));        
 
-        if (!context.mounted) return;
-        Navigator.of(context).pop();
-        context.go('/');
-        
+          if (!context.mounted) return;
+          Navigator.of(context).pop();
+          context.go('/');
+        } catch (e) {
+          await _propertyRepo.deletePropertyPhotos(propertyId);
+          rethrow;
+        }
 
         return;
 
       }catch(e){
+        if (context.mounted) {
+           Navigator.of(context).pop(); // ensure dialog pops on error
+        }
         rethrow;
       }
   }
@@ -237,7 +249,6 @@ class Publisher{
       required BuildContext context,
       required Propertiesmodel property,
       required List<File> compressedImages,
-      required GlobalKey<FormState> formkey,
       required ValueNotifier<String> statusNotifier
     }) async {
       final session = Supabase.instance.client.auth.currentSession;
@@ -250,9 +261,6 @@ class Publisher{
         return;
       }
 
-      if (!formkey.currentState!.validate()) {
-        return;
-      }
 
       final propertyId = const Uuid().v4();
       final user = session.user;
@@ -271,38 +279,45 @@ class Publisher{
         //upload Photos
         final urls = await _propertyRepo.uploadPhotos(compressedImages, propertyId);
 
-        //Push to db
-        final house = Propertiesmodel(
-            image_urls: urls,
-            id: propertyId,
-            listing_type:property.listing_type,
-            provider_id: user.id,
-            title: property.title,
-            description: property.description,
-            type: property.type,
-            price: property.price,
-            city: property.city, 
-            area: property.area,
-            size: property.size,
-            unit: property.unit,
-            land_type: property.land_type,
-            amenities: property.amenities,
-          );
+        try {
+          //Push to db
+          final house = Propertiesmodel(
+              imageUrls: urls,
+              id: propertyId,
+              listingType: property.listingType,
+              providerId: user.id,
+              title: property.title,
+              description: property.description,
+              type: property.type,
+              price: property.price,
+              city: property.city, 
+              area: property.area,
+              size: property.size,
+              unit: property.unit,
+              landType: property.landType,
+              amenities: property.amenities,
+            );
 
-          statusNotifier.value = "Saving details...";
-          //upload Land
-          await _propertyRepo.uploadLandDetails(house);
-          statusNotifier.value = "Success";
-          await Future.delayed(const Duration(seconds: 1));        
+            statusNotifier.value = "Saving details...";
+            //upload Land
+            await _propertyRepo.uploadPropertyDetails(house);
+            statusNotifier.value = "Success";
+            await Future.delayed(const Duration(seconds: 1));        
 
-        if (!context.mounted) return;
-        Navigator.of(context).pop();
-        context.go('/');
-        
+          if (!context.mounted) return;
+          Navigator.of(context).pop();
+          context.go('/');
+        } catch (e) {
+          await _propertyRepo.deletePropertyPhotos(propertyId);
+          rethrow;
+        }
 
         return;
 
       }catch(e){
+        if (context.mounted) {
+           Navigator.of(context).pop(); // ensure dialog pops on error
+        }
         rethrow;
       }
   }

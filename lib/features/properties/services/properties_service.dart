@@ -12,24 +12,18 @@ class PropertiesService {
     if(session == null) return [];
 
     try{
-      final uploadFutures = <Future<String>>[];
+      final urls = <String>[];
 
       for (int i = 0; i < images.length; i++) {
         final image = images[i];
 
         final path = 'properties/$propertyId/${const Uuid().v4()}.jpg';
 
-        uploadFutures.add(
-          client.storage
-              .from('property-images')
-              .upload(path, image)
-              .then((_) => client.storage
-                  .from('property-images')
-                  .getPublicUrl(path)),
-        );
+        await client.storage.from('property-images').upload(path, image);
+        final url = client.storage.from('property-images').getPublicUrl(path);
+        urls.add(url);
       }
 
-      final urls = await Future.wait(uploadFutures);
       return urls;
       
     }catch(e){
@@ -37,131 +31,38 @@ class PropertiesService {
     }
   }
 
-  Future<void> uploadHouseDetails(Propertiesmodel property)async{
+  Future<void> uploadPropertyDetails(Propertiesmodel property) async {
     final session = client.auth.currentSession;
     if(session == null) return;
 
     try{
       final user = session.user;
+      final data = property.toJson();
+      data['provider_id'] = user.id;
+      data.removeWhere((key, value) => value == null);
 
       await client
         .from("properties")
-        .insert({
-          "image_urls":property.image_urls,
-          "id":property.id,
-          "provider_id":user.id,
-          "listing_type":property.listing_type.name,
-          "title":property.title,
-          "description":property.description,
-          "type":property.type.name,
-          "price":property.price,
-          "city":property.city,
-          "area":property.area,
-          "bedrooms":property.bedrooms,
-          "bathrooms":property.bathrooms,
-          "amenities":property.amenities
-        });
+        .insert(data);
         
     }catch(e){
       rethrow;
     }
-
-  }
-  
-  Future<void> uploadQuarterDetails(Propertiesmodel property)async{
-    final session = client.auth.currentSession;
-    if(session == null) return;
-
-    try{
-      final user = session.user;
-
-      await client
-        .from("properties")
-        .insert({
-          "image_urls":property.image_urls,
-          "id":property.id,
-          "provider_id":user.id,
-          "listing_type":property.listing_type.name,
-          "title":property.title,
-          "description":property.description,
-          "type":property.type.name,
-          "price":property.price,
-          "city":property.city,
-          "area":property.area,
-          "rooms":property.rooms,
-          "bedrooms":property.bedrooms,
-          "bathrooms":property.bathrooms,
-          "amenities":property.amenities
-        });
-        
-    }catch(e){
-      rethrow;
-    }
-
   }
 
-  Future<void> uploadHostelDetails(Propertiesmodel property)async{
+  Future<void> deletePropertyPhotos(String propertyId) async {
     final session = client.auth.currentSession;
     if(session == null) return;
 
     try{
-      final user = session.user;
-
-      await client
-        .from("properties")
-        .insert({
-          "image_urls":property.image_urls,
-          "id":property.id,
-          "provider_id":user.id,
-          "listing_type":property.listing_type.name,
-          "title":property.title,
-          "description":property.description,
-          "type":property.type.name,
-          "price":property.price,
-          "city":property.city,
-          "area":property.area,
-          "room_capacity":property.room_capacity,
-          "rooms":property.rooms,
-          "bathrooms":property.bathrooms,
-          "amenities":property.amenities
-        });
-        
+      final files = await client.storage.from('property-images').list(path: 'properties/$propertyId');
+      final paths = files.map((f) => 'properties/$propertyId/${f.name}').toList();
+      if(paths.isNotEmpty){
+        await client.storage.from('property-images').remove(paths);
+      }
     }catch(e){
-      rethrow;
+      // Silently ignore to not mask the original exception during a rollback
     }
-
-  }
-
-  Future<void> uploadLandDetails(Propertiesmodel property)async{
-    final session = client.auth.currentSession;
-    if(session == null) return;
-
-    try{
-      final user = session.user;
-
-      await client
-        .from("properties")
-        .insert({
-          "image_urls":property.image_urls,
-          "id":property.id,
-          "provider_id":user.id,
-          "listing_type":property.listing_type.name,
-          "title":property.title,
-          "description":property.description,
-          "type":property.type.name,
-          "price":property.price,
-          "city":property.city,
-          "area":property.area,
-          "size":property.size,
-          "unit":property.unit?.name,
-          "land_type":property.land_type?.name,
-          "amenities":property.amenities
-        });
-        
-    }catch(e){
-      rethrow;
-    }
-
   }
 
   Future<List<Map<String,dynamic>>> getFeaturedListings()async{

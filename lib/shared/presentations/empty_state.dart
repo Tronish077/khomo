@@ -9,6 +9,7 @@ class EmptyState extends StatelessWidget {
   final bool? actionButton;
   final double? iconSize;
   final bool? disableBackground;
+  final String? buttonLabel;
   final String title;
   final String subtitle;
 
@@ -17,6 +18,7 @@ class EmptyState extends StatelessWidget {
     required this.icon,
     this.iconSize,
     this.actionButton,
+    this.buttonLabel,
     this.disableBackground,
     required this.title,
     required this.subtitle,
@@ -66,7 +68,7 @@ class EmptyState extends StatelessWidget {
             ).textTheme.bodySmall?.copyWith(color: Theme.of(context).hintColor),
           ),
           SizedBox(height: Appspacing.md,),
-          if(actionButton==true)XButton(label:"Post Property",onPressed:()=>context.go("/createPost"),)
+          if(actionButton==true)XButton(label:buttonLabel ?? "Post Property",onPressed:()=>context.go("/createPost"),)
         ],
       ),
     );

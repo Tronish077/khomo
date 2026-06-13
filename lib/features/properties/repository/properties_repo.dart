@@ -1,6 +1,7 @@
 import 'dart:io';
 
-import 'package:khomo/core/utils/errorHandler.dart';
+import 'package:flutter/material.dart';
+import 'package:khomo/core/utils/error_handler.dart';
 import 'package:khomo/features/properties/models/propertiesmodel.dart';
 import 'package:khomo/features/properties/services/properties_service.dart';
 
@@ -9,6 +10,12 @@ class PropertiesRepository{
 
   Future<List<String>> uploadPhotos(List<File>images,String propertyId)async{
     try{
+      
+      for (final file in images) {
+      debugPrint(
+        'Before publish: ${file.path} -> ${await file.exists()}',
+      );
+    }
       final urls  = await _propertiesService.getPhotoUrls(images, propertyId);
       return urls;
     }catch(e){
@@ -17,36 +24,18 @@ class PropertiesRepository{
     }
   }
 
-  Future<void> uploadHouseDetails(Propertiesmodel property)async{
+  Future<void> uploadPropertyDetails(Propertiesmodel property)async{
       try{
-        await _propertiesService.uploadHouseDetails(property);
+        await _propertiesService.uploadPropertyDetails(property);
       }catch(e){
         ErrorHandler.handle(e);
         rethrow;
       }
   }
 
-  Future<void> uploadQuarterDetails(Propertiesmodel property)async{
+  Future<void> deletePropertyPhotos(String propertyId)async{
       try{
-        await _propertiesService.uploadQuarterDetails(property);
-      }catch(e){
-        ErrorHandler.handle(e);
-        rethrow;
-      }
-  }
-
-  Future<void> uploadHostelDetails(Propertiesmodel property)async{
-      try{
-        await _propertiesService.uploadHostelDetails(property);
-      }catch(e){
-        ErrorHandler.handle(e);
-        rethrow;
-      }
-  }
-
-  Future<void> uploadLandDetails(Propertiesmodel property)async{
-      try{
-        await _propertiesService.uploadLandDetails(property);
+        await _propertiesService.deletePropertyPhotos(propertyId);
       }catch(e){
         ErrorHandler.handle(e);
         rethrow;

@@ -1,4 +1,5 @@
-import 'package:khomo/core/utils/errorHandler.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:khomo/core/utils/error_handler.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AuthService {
@@ -54,7 +55,7 @@ class AuthService {
     }
   }
 
-  Future<void> signOut() async {
+  Future<void> signOut(WidgetRef ref) async {
     try {
       await _auth.signOut();
     } catch (e) {

@@ -27,10 +27,10 @@ class Errorscreen extends StatelessWidget {
                 ),),
                 Text("No worries, tap button below to retry"),
                 SizedBox(height: Appspacing.xl,),
-                XButton(
+                XLoadingButton(
                   label: "Retry",
                   variant: XButtonVariant.outlined,
-                  onPressed: () {
+                  onPressed: () async{
                     if (onRetry != null) {
                       onRetry!();
                     } else {
