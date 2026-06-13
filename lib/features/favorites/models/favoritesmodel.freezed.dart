@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Favoritesmodel {
 
- String get id; String get consumer_id; String get property_id; DateTime get created_at;
+ String get user_id; String get property_id;
 /// Create a copy of Favoritesmodel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $FavoritesmodelCopyWith<Favoritesmodel> get copyWith => _$FavoritesmodelCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Favoritesmodel&&(identical(other.id, id) || other.id == id)&&(identical(other.consumer_id, consumer_id) || other.consumer_id == consumer_id)&&(identical(other.property_id, property_id) || other.property_id == property_id)&&(identical(other.created_at, created_at) || other.created_at == created_at));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Favoritesmodel&&(identical(other.user_id, user_id) || other.user_id == user_id)&&(identical(other.property_id, property_id) || other.property_id == property_id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,consumer_id,property_id,created_at);
+int get hashCode => Object.hash(runtimeType,user_id,property_id);
 
 @override
 String toString() {
-  return 'Favoritesmodel(id: $id, consumer_id: $consumer_id, property_id: $property_id, created_at: $created_at)';
+  return 'Favoritesmodel(user_id: $user_id, property_id: $property_id)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $FavoritesmodelCopyWith<$Res>  {
   factory $FavoritesmodelCopyWith(Favoritesmodel value, $Res Function(Favoritesmodel) _then) = _$FavoritesmodelCopyWithImpl;
 @useResult
 $Res call({
- String id, String consumer_id, String property_id, DateTime created_at
+ String user_id, String property_id
 });
 
 
@@ -65,13 +65,11 @@ class _$FavoritesmodelCopyWithImpl<$Res>
 
 /// Create a copy of Favoritesmodel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? consumer_id = null,Object? property_id = null,Object? created_at = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? user_id = null,Object? property_id = null,}) {
   return _then(_self.copyWith(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,consumer_id: null == consumer_id ? _self.consumer_id : consumer_id // ignore: cast_nullable_to_non_nullable
+user_id: null == user_id ? _self.user_id : user_id // ignore: cast_nullable_to_non_nullable
 as String,property_id: null == property_id ? _self.property_id : property_id // ignore: cast_nullable_to_non_nullable
-as String,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as String,
   ));
 }
 
@@ -156,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String consumer_id,  String property_id,  DateTime created_at)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String user_id,  String property_id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Favoritesmodel() when $default != null:
-return $default(_that.id,_that.consumer_id,_that.property_id,_that.created_at);case _:
+return $default(_that.user_id,_that.property_id);case _:
   return orElse();
 
 }
@@ -177,10 +175,10 @@ return $default(_that.id,_that.consumer_id,_that.property_id,_that.created_at);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String consumer_id,  String property_id,  DateTime created_at)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String user_id,  String property_id)  $default,) {final _that = this;
 switch (_that) {
 case _Favoritesmodel():
-return $default(_that.id,_that.consumer_id,_that.property_id,_that.created_at);case _:
+return $default(_that.user_id,_that.property_id);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +195,10 @@ return $default(_that.id,_that.consumer_id,_that.property_id,_that.created_at);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String consumer_id,  String property_id,  DateTime created_at)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String user_id,  String property_id)?  $default,) {final _that = this;
 switch (_that) {
 case _Favoritesmodel() when $default != null:
-return $default(_that.id,_that.consumer_id,_that.property_id,_that.created_at);case _:
+return $default(_that.user_id,_that.property_id);case _:
   return null;
 
 }
@@ -212,13 +210,11 @@ return $default(_that.id,_that.consumer_id,_that.property_id,_that.created_at);c
 @JsonSerializable()
 
 class _Favoritesmodel implements Favoritesmodel {
-  const _Favoritesmodel({required this.id, required this.consumer_id, required this.property_id, required this.created_at});
+  const _Favoritesmodel({required this.user_id, required this.property_id});
   factory _Favoritesmodel.fromJson(Map<String, dynamic> json) => _$FavoritesmodelFromJson(json);
 
-@override final  String id;
-@override final  String consumer_id;
+@override final  String user_id;
 @override final  String property_id;
-@override final  DateTime created_at;
 
 /// Create a copy of Favoritesmodel
 /// with the given fields replaced by the non-null parameter values.
@@ -233,16 +229,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Favoritesmodel&&(identical(other.id, id) || other.id == id)&&(identical(other.consumer_id, consumer_id) || other.consumer_id == consumer_id)&&(identical(other.property_id, property_id) || other.property_id == property_id)&&(identical(other.created_at, created_at) || other.created_at == created_at));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Favoritesmodel&&(identical(other.user_id, user_id) || other.user_id == user_id)&&(identical(other.property_id, property_id) || other.property_id == property_id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,consumer_id,property_id,created_at);
+int get hashCode => Object.hash(runtimeType,user_id,property_id);
 
 @override
 String toString() {
-  return 'Favoritesmodel(id: $id, consumer_id: $consumer_id, property_id: $property_id, created_at: $created_at)';
+  return 'Favoritesmodel(user_id: $user_id, property_id: $property_id)';
 }
 
 
@@ -253,7 +249,7 @@ abstract mixin class _$FavoritesmodelCopyWith<$Res> implements $FavoritesmodelCo
   factory _$FavoritesmodelCopyWith(_Favoritesmodel value, $Res Function(_Favoritesmodel) _then) = __$FavoritesmodelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String consumer_id, String property_id, DateTime created_at
+ String user_id, String property_id
 });
 
 
@@ -270,13 +266,11 @@ class __$FavoritesmodelCopyWithImpl<$Res>
 
 /// Create a copy of Favoritesmodel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? consumer_id = null,Object? property_id = null,Object? created_at = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? user_id = null,Object? property_id = null,}) {
   return _then(_Favoritesmodel(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,consumer_id: null == consumer_id ? _self.consumer_id : consumer_id // ignore: cast_nullable_to_non_nullable
+user_id: null == user_id ? _self.user_id : user_id // ignore: cast_nullable_to_non_nullable
 as String,property_id: null == property_id ? _self.property_id : property_id // ignore: cast_nullable_to_non_nullable
-as String,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as String,
   ));
 }
 

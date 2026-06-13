@@ -2,16 +2,14 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:khomo/core/constants/amenities.dart';
 import 'package:khomo/core/themes/appspacing.dart';
 import 'package:khomo/core/utils/function_helpers.dart';
-import 'package:khomo/core/utils/snackbarService.dart';
+import 'package:khomo/core/utils/snackbar_service.dart';
 import 'package:khomo/features/properties/models/propertiesmodel.dart';
 import 'package:khomo/features/properties/services/property_publisher.dart';
 import 'package:khomo/features/properties/shared/widgets/minor_widgets.dart';
-import 'package:khomo/shared/widgets/image_render.dart';
-import 'package:khomo/shared/widgets/image_uploader.dart';
+import 'package:khomo/shared/widgets/image_picker_section.dart';
 import 'package:khomo/shared/widgets/text_fields.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 
@@ -30,9 +28,7 @@ class _HousepostState extends ConsumerState<Quarterspost> {
   final publishingNotifier = ValueNotifier<String>("Uploading Photos...");
   final List<String> quarterAmenities = Amenities.quarterAmenities;
 
-  final ImagePicker picker = ImagePicker();
   final _formKey = GlobalKey<FormState>();
-  final maxImages = 8;
 
   List<File> _compressedImages = [];
 
@@ -49,16 +45,20 @@ class _HousepostState extends ConsumerState<Quarterspost> {
 
   Future<void> validateForm() async {
 
+      if (!_formKey.currentState!.validate()) {
+        return;
+      }
+
     try{
       //Push to db
       final property = Propertiesmodel(
-          image_urls: ["placeholder"],
+          imageUrls: ["placeholder"],
           id: "placeholder",
-          listing_type: _transactionType,
-          provider_id: "Placeholder",
+          listingType: _transactionType,
+          providerId: "Placeholder",
           title: _title.text.trim(),
           description: _description.text.trim(),
-          type: PropertyType.House,
+          type: PropertyType.quarters,
           bedrooms: int.tryParse(_bedrooms.text.trim()),
           bathrooms: int.tryParse(_bathrooms.text.trim()), 
           price: int.parse(_price.text.trim()),
@@ -83,45 +83,19 @@ class _HousepostState extends ConsumerState<Quarterspost> {
     }
   }
 
-  Future onAddmore() async {
-      int remainingLimit = maxImages - _compressedImages.length;
-
-       /// IF 1 IMAGE IS REMAINING TO REACH MAX COUNT     
-      if (remainingLimit == 1) {
-        final newImage = await picker.pickImage(
-          source: ImageSource.gallery,
-          imageQuality: 80,
-        );
-
-        if(newImage ==  null) return;
-
-        final newImageCompressed  =  await helper.compressImages([newImage]);
-
-          setState(() {
-            _compressedImages.addAll(newImageCompressed);
-          });
-
-      } else if (remainingLimit > 1) {
-        final newImages = await picker.pickMultiImage(
-          imageQuality: 80,
-          limit: remainingLimit,
-        );
-
-        // COMPRESS PICKED IMAGES    
-        if (newImages.isNotEmpty) {
-          final newCompressed = await helper.compressImages(newImages);
-          setState(() {
-            if (_compressedImages.length > maxImages) {
-              _compressedImages = _compressedImages.take(maxImages).toList();
-              SnackbarService.showInfo("You can only select a maximum of $maxImages images.");
-            }else{
-                _compressedImages.addAll(newCompressed);
-            }
-          });
-        }
-      }
-    }
-
+  @override
+  void dispose() {
+    publishingNotifier.dispose();
+    _title.dispose();
+    _price.dispose();
+    _city.dispose();
+    _area.dispose();
+    _rooms.dispose();
+    _bedrooms.dispose();
+    _bathrooms.dispose();
+    _description.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -138,54 +112,13 @@ class _HousepostState extends ConsumerState<Quarterspost> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // PHOTOS SECTION        
-                customWidgets.buildCard(
-                  context,
-                  icon: Symbols.photo_library_rounded,
-                  title: "Photos",
-                  subtitle: "Add 2–$maxImages photos of your property",
-                  child: _compressedImages.isEmpty
-                      ? GestureDetector(
-                          onTap: () async {
-                            final images = await picker.pickMultiImage(
-                              imageQuality: 80,
-                              limit: maxImages,
-                            );
-            
-                            if (images.isNotEmpty) {
-                              if (images.length > maxImages) {
-                                SnackbarService.showInfo("You can only select a maximum of $maxImages images.");
-                              }
-                              if (images.length < 2) {
-                                SnackbarService.showInfo("Select at least 2 or more images");
-                                return;
-                              }
-
-                              final compressed = await helper.compressImages(images);
-
-                              setState(() {
-                                _compressedImages = compressed.take(maxImages).toList();
-                              });
-                            }
-                          },
-                          child: ImageUploader(),
-                        )
-                      : Column(
-                        spacing: Appspacing.md,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("${_compressedImages.length} images added"),
-                          ImageRender(
-                              images: _compressedImages,
-                              deletionFunc: (index) {
-                                setState(() {
-                                  _compressedImages.removeAt(index);
-                                });
-                              },
-                              onAddMore: onAddmore,
-                            ),
-                        ],
-                      ),
+                ImagePickerSection(
+                  maxImages: 8,
+                  onImagesChanged: (images) {
+                    setState(() {
+                      _compressedImages = images;
+                    });
+                  },
                 ),
             
                 SizedBox(height: Appspacing.lg),

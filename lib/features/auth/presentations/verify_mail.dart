@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:khomo/core/themes/appspacing.dart';
-import 'package:khomo/core/utils/snackbarService.dart';
+import 'package:khomo/core/utils/snackbar_service.dart';
 import 'package:khomo/features/auth/services/auth_service.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:xtools/xtools.dart';

@@ -8,7 +8,9 @@ import 'package:khomo/features/auth/services/auth_service.dart';
 import 'package:khomo/features/properties/providers/featured_provider.dart';
 import 'package:khomo/features/properties/providers/property_provider.dart';
 import 'package:khomo/shared/presentations/empty_state.dart';
+import 'package:khomo/shared/widgets/big_feed_card.dart';
 import 'package:khomo/shared/widgets/cards.dart';
+import 'package:khomo/shared/widgets/normal_feed_card.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:xtools/xtools.dart';
 
@@ -21,6 +23,7 @@ class Homescreen extends ConsumerStatefulWidget {
 
 class _HomescreenState extends ConsumerState<Homescreen> {
   final _authService = AuthService();
+  final _customwidgets = CustomWidgets();
 
   final List<Map<String, dynamic>> quickCategories = [
     {"icon": Icons.house_rounded, "title": "House", "value": "house"},
@@ -50,7 +53,7 @@ class _HomescreenState extends ConsumerState<Homescreen> {
       {
         "icon": Symbols.logout_rounded,
         "callback": () {
-          _authService.signOut();
+          _authService.signOut(ref);
         },
       },
     ];
@@ -134,7 +137,7 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                       }
 
                       return SizedBox(
-                        height: 335.h,
+                        height: MediaQuery.sizeOf(context).width * 0.82,
                         child: GridView.builder(
                           shrinkWrap: true,
                           scrollDirection: Axis.horizontal,
@@ -147,14 +150,19 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                               ),
                           itemBuilder: (context, index) {
                             final item = data[index];
-                            return recommendationCard(item, context);
+                            return BigFeedCard(item: item);
                           },
                         ),
                       );
                     },
                     error: (error, stackTrace) {
-                      debugPrintStack();
-                      return const Text("No data available");
+                      // debugPrintStack();
+                      return const EmptyState(
+                        icon: Icons.wifi_off_rounded,
+                        actionButton: true,
+                        title: "Check your Connection",
+                        subtitle: "Please check your network and refresh the screen"
+                        );
                     },
                     loading: () => SizedBox(
                       height: 335.h,
@@ -168,7 +176,7 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                           childAspectRatio: 1.1,
                         ),
                         itemBuilder: (context, index) {
-                          return dummyRecommendationCard(context);
+                          return _customwidgets.dummyRecommendationCard(context);
                         },
                       ),
                     ),
@@ -245,12 +253,16 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                         itemCount: data.length > 1 ? data.length : 1,
                         itemBuilder: (context, index) {
                           final item = data[index];
-                          return NormalFeedCard(context: context, item: item);
+                          return NormalFeedCard( item: item);
                         },
                       );
                     },
                     error: (_, _) {
-                      return Text("No data");
+                      return const EmptyState(
+                        icon: Icons.wifi_off_rounded,
+                        title: "Check your Connection",
+                        subtitle: "Please check your network and refresh the screen",
+                        );
                     },
                     loading: () => ListView.separated(
                       physics: NeverScrollableScrollPhysics(),
@@ -260,7 +272,7 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                       scrollDirection: Axis.vertical,
                       itemCount: 6,
                       itemBuilder: (context, index) {
-                        return dummyNormalCard(context);
+                        return _customwidgets.dummyNormalCard(context);
                       },
                     ),
                   ),

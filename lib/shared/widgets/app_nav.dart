@@ -6,7 +6,7 @@ import 'package:khomo/core/Themes/appspacing.dart';
 import 'package:khomo/features/properties/presentation/post_screen.dart';
 import 'package:khomo/features/favorites/presentation/favorites.dart';
 import 'package:khomo/shared/presentations/home.dart';
-import 'package:khomo/shared/providers/tabNotifier.dart';
+import 'package:khomo/shared/providers/tab_notifier.dart';
 
 class AppNav extends ConsumerStatefulWidget {
   const AppNav({super.key});

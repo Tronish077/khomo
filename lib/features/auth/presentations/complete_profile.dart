@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:khomo/core/themes/appspacing.dart';
-import 'package:khomo/core/utils/snackbarService.dart';
+import 'package:khomo/core/utils/snackbar_service.dart';
 import 'package:khomo/features/auth/repositories/userdatarepo.dart';
 import 'package:khomo/features/auth/providers/user_provider.dart';
 import 'package:khomo/shared/widgets/text_fields.dart';

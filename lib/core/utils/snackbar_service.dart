@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:khomo/core/utils/errorHandler.dart';
+import 'package:khomo/core/utils/error_handler.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SnackbarService
@@ -36,7 +36,7 @@ class SnackbarService {
   /// Shows a red error snackbar.
   static void showError(String message) => _show(
         message: message,
-        backgroundColor: const Color(0xFFB00020),
+        // backgroundColor: const Color(0xFFB00020),
         icon: Icons.error_outline_rounded,
       );
 
@@ -50,14 +50,14 @@ class SnackbarService {
   /// Shows a blue informational snackbar.
   static void showInfo(String message) => _show(
         message: message,
-        backgroundColor: const Color(0xFF1565C0),
+        // backgroundColor: const Color(0xFF1565C0),
         icon: Icons.info_outline_rounded,
       );
 
   /// Shows a warning snackbar.
   static void showWarning(String message) => _show(
         message: message,
-        backgroundColor: const Color(0xFFE65100),
+        // backgroundColor: const Color(0xFFE65100),
         icon: Icons.warning_amber_rounded,
       );
 
@@ -78,36 +78,43 @@ class SnackbarService {
 
   static void _show({
     required String message,
-    required Color backgroundColor,
-    required IconData icon,
+    Color? backgroundColor,
+    IconData? icon,
     Duration duration = const Duration(seconds: 4),
   }) {
-    _messenger
-      ?..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Row(
-            children: [
-              Icon(icon, color: Colors.white, size: 20),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  message,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
+
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      final messenger = _messenger;
+      if(messenger == null) return;
+      final iconColor = Theme.of(messenger.context).colorScheme.surface;
+
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            content: Row(
+              children: [
+                Icon(icon,color: iconColor, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    message,
+                    style: const TextStyle(
+                      // color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
+            // backgroundColor: backgroundColor,
+            showCloseIcon: true,
+            behavior: SnackBarBehavior.floating,
+            margin: EdgeInsetsGeometry.all(12),
+            duration: duration,
           ),
-          backgroundColor: backgroundColor,
-          showCloseIcon: true,
-          behavior: SnackBarBehavior.floating,
-          margin: EdgeInsetsGeometry.all(12),
-          duration: duration,
-        ),
-      );
+        );
+      });
   }
 }
